@@ -166,6 +166,16 @@
       body:not(.opened) .hero-scene .water-glint {
         animation-play-state: paused;
       }
+      /* As the scene settles into the top, the top's own mist
+         starts drifting while the gate still covers it, so the
+         bank revealed by the gate's fade is already moving —
+         the scene's mist and the top's mist overlap in time
+         and the density never drops between them
+         (2026-12-25: on the phone the spilled mist vanished
+         for a moment before the white transition). */
+      body.mist-waking:not(.opened) .hero-scene .mist {
+        animation-play-state: running;
+      }
 
       /* The table and chairs, faded into the lower-left shore only
          once the countdown reaches zero (body.day-come): the
@@ -1515,6 +1525,44 @@
         height: 100%;
         pointer-events: none;
       }
+      /* The guaranteed bank: a still layer of mist across the
+         arch's waist, spilling past both edges onto the green,
+         whose opacity the script raises as the particle mist
+         spills and then never lowers. The particles alone
+         could thin out on the phone — in the 2026-12-25 screen
+         recording the spilled band faded back to nothing and
+         the pond sat bare for two seconds before the white
+         transition — so this layer holds the floor: from the
+         spill, through the rest and the settle, the mist is
+         plainly there, and it only leaves by fading with the
+         whole gate over the top's own drifting banks. It sits
+         above the canvas and below the settle veil, so the
+         veil thickens over it rather than replacing it. */
+      .gate-mist {
+        position: absolute;
+        left: -12%;
+        width: 124%;
+        top: 47%;
+        height: 30%;
+        z-index: 3;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.5s linear;
+        will-change: opacity, transform;
+        background:
+          radial-gradient(34% 62% at 18% 38%, rgba(255, 255, 250, 0.58), rgba(255, 255, 250, 0) 72%),
+          radial-gradient(36% 66% at 50% 30%, rgba(252, 253, 246, 0.66), rgba(252, 253, 246, 0) 74%),
+          radial-gradient(32% 60% at 82% 40%, rgba(255, 255, 250, 0.54), rgba(255, 255, 250, 0) 72%),
+          radial-gradient(38% 58% at 32% 72%, rgba(255, 255, 252, 0.5), rgba(255, 255, 252, 0) 74%),
+          radial-gradient(36% 56% at 68% 76%, rgba(252, 253, 246, 0.56), rgba(252, 253, 246, 0) 74%);
+        animation: gate-mist-sway 11.3s ease-in-out infinite alternate;
+      }
+      /* A slow sway only — the script owns opacity, and the
+         sway never carries the bank off the arch. */
+      @keyframes gate-mist-sway {
+        0%   { transform: translate3d(-1.6%, 4px, 0) scaleY(0.94); }
+        100% { transform: translate3d(1.6%, -5px, 0) scaleY(1.08); }
+      }
       /* Once the doors have swung away, take them (and the seal,
          address and hint) out of the compositor entirely, so the
          scene is not sharing the screen with layers nobody sees. */
@@ -1784,7 +1832,7 @@
         html { scroll-behavior: auto; }
         .rise { opacity: 1; transform: none; transition: none; }
         .scroll-cue .line, .seal-ring, .env-hint { animation: none; }
-        .mist, .water-shimmer, .water-glint,
+        .mist, .gate-mist, .water-shimmer, .water-glint,
         .countdown-mist .cm b { animation: none; }
         .motes { display: none; }
         .hero-scene { transform: none; }
@@ -2081,6 +2129,7 @@
           </div>
         </div>
         <canvas class="miracle-canvas" id="miracleCanvas"></canvas>
+        <div class="gate-mist" id="gateMist" aria-hidden="true"></div>
         <div class="settle-veil" aria-hidden="true"></div>
       </div>
 
@@ -2424,6 +2473,8 @@
         var zoomEl = document.getElementById("stageZoom");
         var stageImgs = zoomEl ? zoomEl.getElementsByTagName("img") : [];
         var miracleCanvas = document.getElementById("miracleCanvas");
+        var gateMistEl = document.getElementById("gateMist");
+        var gateMistPeak = 0; /* the bank's opacity only ever rises */
         var mctx = miracleCanvas && !reduce ? miracleCanvas.getContext("2d") : null;
         var stage = 0; /* 0: closed, 1: opening/scene, 2: settling, 3: done */
         var leaveTimer = null;
@@ -2484,6 +2535,10 @@
           if (leaveTimer) clearTimeout(leaveTimer);
           gate.classList.remove("playing");
           gate.classList.add("settling");
+          /* The top's mist starts drifting now, under the gate,
+             so it is already moving when the gate fades and the
+             scene's bank hands over to it without a dip. */
+          document.body.classList.add("mist-waking");
           if (hasGsap) {
             /* Stepping through the frame: a slow push toward the
                arch while the mist carries the dissolve. */
@@ -2835,7 +2890,7 @@
             x: arch.x + arch.w * rand(0.06, 0.97),
             y: arch.y + arch.h * rand(0.57, 0.66),
             size: rand(38, 92) * u * (layer < 0.34 ? 0.8 : layer < 0.72 ? 1 : 1.3),
-            age: 0, life: rand(7.5, 10.5),
+            age: 0, life: rand(9, 12.5),
             alpha: rand(0.9, 1.0),
             drift: rand(-4, 4) * u,
             speed: layer < 0.34 ? 0.72 : layer < 0.72 ? 1 : 1.32,
@@ -2852,8 +2907,15 @@
                gathering sooner and holding until 85% of life, so
                the aggregate density has a floor too — the bank
                breathes gently and never thins to almost nothing
-               while it spills past the frame. */
-            fadeInK: 0.09, fadeOutK: 0.85,
+               while it spills past the frame. Third pass, from
+               the screen recording: the spilled band still faded
+               to nothing before the transition, so puffs now
+               live 9–12.5s and hold until 88% — the first cohort,
+               born at 14.6s, cannot start thinning until the
+               settle is already under way — and the still
+               .gate-mist bank underneath holds the floor
+               regardless. */
+            fadeInK: 0.09, fadeOutK: 0.88,
             rot: rand(0, 6.283), vrot: rand(-0.03, 0.03),
             sprite: mistSprites[layer < 0.34 ? 0 : layer < 0.72 ? 1 : 2]
           };
@@ -2897,8 +2959,15 @@
           ctx.globalAlpha = 1;
         }
 
-        function renderMiracle(dt) {
+        function renderMiracle(dt, rawDt) {
           var t = sceneT;
+          /* The mist keeps real time even when frames slip:
+             dt is capped at 0.05s for the other materials, so
+             on a phone dropping frames the mist's supply and
+             ageing lagged the timeline and the bank thinned
+             before the transition (2026-12-25 recording). Its
+             own clock runs to 0.25s a frame instead. */
+          var mistDt = Math.min(rawDt || dt, 0.25);
           var sandI = ramp(t, 1.3, 2.8, 5.3, 6.7);
           /* After the storm a quiet beat (about 6.7–7.7s): only
              the first sparse drops, then the rain gathers. Each
@@ -2962,10 +3031,14 @@
           spawnAcc.seed += dt * 13 * greenI * (1 - mistI * 0.55) * quality * calm;
           while (spawnAcc.seed >= 1) { spawnAcc.seed -= 1; spawnSeed(); }
           /* The mist keeps arriving through the rest and the
-             settle: calm slows its travel (below) far more than
-             its supply, so the bank never thins while it spills
-             past the frame and hands over to the top. */
-          spawnAcc.mist += dt * 10 * mistI * (0.7 + 0.3 * calm);
+             settle, and its supply grows once it has spilled
+             instead of easing with calm, so replacements are
+             always reaching the edges before the older puffs
+             leave them (2026-12-25: the spilled band faded to
+             nothing while the pond rested). Calm still slows
+             its travel, below. */
+          spawnAcc.mist += mistDt * 10 * mistI *
+                           (0.85 + 0.35 * smooth((t - 16.8) / 1.6));
           while (spawnAcc.mist >= 1) { spawnAcc.mist -= 1; spawnMist(false); }
 
           mctx.clearRect(0, 0, MW, MH);
@@ -3482,12 +3555,18 @@
              and never thins away in between (2026-12-25): one
              unbroken body of mist from birth, through the spill
              past the frame, into the settle, where the top's own
-             pre-warmed banks take it over. */
+             pre-warmed banks take it over. Once the still
+             .gate-mist bank has risen underneath, the particles
+             ease back a little so the two together hold the
+             spill's density instead of whitening past it — the
+             total neither peaks and vanishes nor blows out. */
           var vx = arch.x + arch.w * 0.62;
           var vy = arch.y + arch.h * 0.58;
           softPass(function (ctx) {
             drawPuffs(ctx, mistPuffs, mistSprites[1],
-              Math.max(mistI, 0.001), dt * (0.55 + 0.45 * calm),
+              Math.max(mistI, 0.001) *
+                (1 - 0.35 * smooth((t - 15.5) / 2)),
+              mistDt * (0.55 + 0.45 * calm),
               function (p, d) {
                 var near = (0.35 + p.age / p.life) * p.speed;
                 p.x += (p.x - vx) * 0.085 * near * d + p.drift * d;
@@ -3557,6 +3636,17 @@
             var k = 1 + 0.035 * smooth(sceneT / SCENE_LEN);
             zoomEl.style.transform = "scale(" + k.toFixed(4) + ")";
           }
+          /* The guaranteed bank rises with the spill and then
+             holds: its opacity is the highest it has ever
+             reached, so through the rest and the settle (when
+             sceneT stands still) it cannot thin, whatever the
+             particle mist does on the phone. It leaves only
+             with the gate itself, fading over the top's banks. */
+          if (gateMistEl) {
+            var bank = 0.9 * smooth((sceneT - 14.9) / 2.1);
+            if (bank > gateMistPeak) gateMistPeak = bank;
+            gateMistEl.style.opacity = gateMistPeak.toFixed(3);
+          }
         }
 
         function miracleFrame(now) {
@@ -3596,7 +3686,7 @@
             }
           }
           applyStagePaintings();
-          if (mctx) renderMiracle(dt);
+          if (mctx) renderMiracle(dt, rawDt);
           miracleRaf = requestAnimationFrame(miracleFrame);
         }
         function startMiracle() {
