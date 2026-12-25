@@ -187,7 +187,14 @@
          drifting across the tree line, swelling and thinning as
          they go. Each bank is wider than the scene and travels a
          good way sideways, so the drift is unmistakable, but the
-         easing keeps it slow and quiet. */
+         easing keeps it slow and quiet. The negative delays
+         pre-warm every bank to a thick phase of its drift
+         (2026-12-25): the scene ends with mist spilling out of
+         the arch, so when the invitation top rises the mist must
+         already be here, continuing that same bank — never
+         vanishing for an instant and then coming back. The
+         phases are staggered so the banks' thin moments never
+         coincide and the total density never drops away. */
       .mist {
         position: absolute;
         left: -35%;
@@ -207,6 +214,7 @@
           radial-gradient(30% 80% at 58% 46%, rgba(252, 253, 246, 0.72), rgba(252, 253, 246, 0) 72%),
           radial-gradient(28% 84% at 82% 64%, rgba(255, 255, 250, 0.66), rgba(255, 255, 250, 0) 70%);
         animation: mist-drift-a 13.1s linear infinite;
+        animation-delay: -7.1s;
       }
       .mist-b {
         top: 61.5%;
@@ -216,6 +224,7 @@
           radial-gradient(36% 86% at 55% 62%, rgba(255, 255, 250, 0.8), rgba(255, 255, 250, 0) 70%),
           radial-gradient(26% 82% at 84% 50%, rgba(252, 253, 246, 0.7), rgba(252, 253, 246, 0) 70%);
         animation: mist-drift-b 9.7s linear infinite;
+        animation-delay: -2.2s;
       }
       .mist-c {
         top: 51%;
@@ -224,6 +233,7 @@
           radial-gradient(40% 85% at 42% 60%, rgba(255, 255, 250, 0.42), rgba(255, 255, 250, 0) 72%),
           radial-gradient(32% 80% at 74% 52%, rgba(255, 255, 250, 0.36), rgba(255, 255, 250, 0) 72%);
         animation: mist-drift-c 19.3s linear infinite;
+        animation-delay: -5.8s;
       }
       /* One-way drift: each bank travels through, thinning as it
          leaves and gathering again as it re-enters, so no
@@ -262,6 +272,7 @@
           radial-gradient(34% 88% at 62% 54%, rgba(252, 253, 246, 0.68), rgba(252, 253, 246, 0) 72%),
           radial-gradient(30% 90% at 88% 70%, rgba(255, 255, 250, 0.6), rgba(255, 255, 250, 0) 70%);
         animation: mist-drift-a 16.7s linear infinite reverse;
+        animation-delay: -6.2s;
       }
       /* Light motes drifting in the air over the pond (canvas,
          script below): the still air made visible. */
@@ -532,6 +543,7 @@
           radial-gradient(44% 54% at 52% 34%, rgba(252, 253, 246, 0.46), rgba(252, 253, 246, 0) 74%),
           radial-gradient(40% 50% at 44% 74%, rgba(255, 255, 252, 0.5), rgba(255, 255, 252, 0) 72%);
         animation: cm-drift-a 10.3s linear infinite;
+        animation-delay: -3s;
       }
       .cm-right { right: -4%; top: 0; width: 58%; height: 74%; }
       .cm-right b {
@@ -540,6 +552,7 @@
           radial-gradient(44% 54% at 48% 68%, rgba(252, 253, 246, 0.46), rgba(252, 253, 246, 0) 74%),
           radial-gradient(40% 50% at 58% 28%, rgba(255, 255, 252, 0.5), rgba(255, 255, 252, 0) 72%);
         animation: cm-drift-b 12.7s linear infinite;
+        animation-delay: -4.6s;
       }
       .cm-low { left: 6%; right: 6%; bottom: -2%; height: 48%; }
       .cm-low b {
@@ -548,6 +561,7 @@
           radial-gradient(42% 78% at 56% 52%, rgba(252, 253, 246, 0.52), rgba(252, 253, 246, 0) 74%),
           radial-gradient(34% 68% at 84% 66%, rgba(255, 255, 252, 0.5), rgba(255, 255, 252, 0) 72%);
         animation: cm-drift-a 14.9s linear infinite reverse;
+        animation-delay: -9.5s;
       }
       @keyframes cm-drift-a {
         0%   { transform: translate3d(-14px, 4px, 0) scale(0.96, 0.92); opacity: 0; }
@@ -2814,6 +2828,15 @@
             drift: rand(-4, 4) * u,
             speed: layer < 0.34 ? 0.72 : layer < 0.72 ? 1 : 1.32,
             squash: rand(0.5, 0.72),
+            /* Mist gathers faster and thins later than the other
+               puffs (2026-12-25): the bank must read as one
+               continuous body from its birth on the far shore
+               through spilling past the frame — no moment where
+               it has appeared, vanished, and then returns
+               spreading outside. The old, far-travelled puffs
+               hold their density until their replacements have
+               reached the edges too. */
+            fadeInK: 0.12, fadeOutK: 0.78,
             rot: rand(0, 6.283), vrot: rand(-0.03, 0.03),
             sprite: mistSprites[layer < 0.34 ? 0 : layer < 0.72 ? 1 : 2]
           };
@@ -2834,8 +2857,11 @@
             p.age += dt;
             if (p.age >= p.life) { killAt(list, i); continue; }
             update(p, dt);
-            var fade = smooth(p.age / (p.life * 0.22)) *
-                       (1 - smooth((p.age / p.life - 0.68) / 0.32));
+            var fadeInK = p.fadeInK || 0.22;
+            var fadeOutK = p.fadeOutK || 0.68;
+            var fade = smooth(p.age / (p.life * fadeInK)) *
+                       (1 - smooth((p.age / p.life - fadeOutK) /
+                                   (1 - fadeOutK)));
             ctx.globalAlpha = p.alpha * fade * intensity;
             var spr = p.sprite || sprite;
             var squash = p.squash || 0.62;
@@ -2874,7 +2900,7 @@
              falling front has actually reached the ground. */
           var fallI = ramp(t, 13.35, 13.95, 15.9, 17.2);
           var landI = smooth((t - 13.85) / 0.35);
-          var mistI = ramp(t, 14.6, 16.6, 99, 100);
+          var mistI = ramp(t, 14.6, 15.9, 99, 100);
           var greenI = ramp(t, 10.8, 13.4, 99, 100);
           var sunI = ramp(t, 10.6, 13.8, 99, 100);
           var u = MW / 390;
@@ -2918,7 +2944,7 @@
           while (spawnAcc.spray >= 1) { spawnAcc.spray -= 1; spawnSpray(); }
           spawnAcc.seed += dt * 13 * greenI * (1 - mistI * 0.55) * quality * calm;
           while (spawnAcc.seed >= 1) { spawnAcc.seed -= 1; spawnSeed(); }
-          spawnAcc.mist += dt * 10 * mistI * calm;
+          spawnAcc.mist += dt * 9 * mistI * calm;
           while (spawnAcc.mist >= 1) { spawnAcc.mist -= 1; spawnMist(false); }
 
           mctx.clearRect(0, 0, MW, MH);
@@ -3430,8 +3456,12 @@
              thicker — and crosses the frame's edges as the same
              puff, so inside and outside are one connected bank,
              on the left as much as the right. No sideways drift:
-             the motion is toward her. (Unchanged — this is the
-             part that already works.) */
+             the motion is toward her. The bank establishes while
+             the waterfall's foam still whitens the arch's foot
+             and never thins away in between (2026-12-25): one
+             unbroken body of mist from birth, through the spill
+             past the frame, into the settle, where the top's own
+             pre-warmed banks take it over. */
           var vx = arch.x + arch.w * 0.62;
           var vy = arch.y + arch.h * 0.58;
           softPass(function (ctx) {
