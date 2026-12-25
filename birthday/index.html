@@ -194,7 +194,15 @@
          already be here, continuing that same bank — never
          vanishing for an instant and then coming back. The
          phases are staggered so the banks' thin moments never
-         coincide and the total density never drops away. */
+         coincide and the total density never drops away.
+         Second pass the same evening: staggering alone was not
+         enough — each bank still travelled through and faded to
+         nothing at the ends of its cycle, so its own band of the
+         pond read as mist gone, then mist back. The banks now
+         sway back and forth instead of passing through, and
+         their opacity has a floor around a half: the density
+         still breathes, but gently, and even at its thinnest
+         the mist is plainly there, drifting. */
       .mist {
         position: absolute;
         left: -35%;
@@ -213,7 +221,7 @@
           radial-gradient(34% 88% at 30% 62%, rgba(255, 255, 250, 0.82), rgba(255, 255, 250, 0) 70%),
           radial-gradient(30% 80% at 58% 46%, rgba(252, 253, 246, 0.72), rgba(252, 253, 246, 0) 72%),
           radial-gradient(28% 84% at 82% 64%, rgba(255, 255, 250, 0.66), rgba(255, 255, 250, 0) 70%);
-        animation: mist-drift-a 13.1s linear infinite;
+        animation: mist-drift-a 13.1s ease-in-out infinite alternate;
         animation-delay: -7.1s;
       }
       .mist-b {
@@ -223,7 +231,7 @@
           radial-gradient(30% 90% at 24% 55%, rgba(255, 255, 252, 0.88), rgba(255, 255, 252, 0) 68%),
           radial-gradient(36% 86% at 55% 62%, rgba(255, 255, 250, 0.8), rgba(255, 255, 250, 0) 70%),
           radial-gradient(26% 82% at 84% 50%, rgba(252, 253, 246, 0.7), rgba(252, 253, 246, 0) 70%);
-        animation: mist-drift-b 9.7s linear infinite;
+        animation: mist-drift-b 9.7s ease-in-out infinite alternate;
         animation-delay: -2.2s;
       }
       .mist-c {
@@ -232,32 +240,30 @@
         background:
           radial-gradient(40% 85% at 42% 60%, rgba(255, 255, 250, 0.42), rgba(255, 255, 250, 0) 72%),
           radial-gradient(32% 80% at 74% 52%, rgba(255, 255, 250, 0.36), rgba(255, 255, 250, 0) 72%);
-        animation: mist-drift-c 19.3s linear infinite;
+        animation: mist-drift-c 19.3s ease-in-out infinite alternate;
         animation-delay: -5.8s;
       }
-      /* One-way drift: each bank travels through, thinning as it
-         leaves and gathering again as it re-enters, so no
-         back-and-forth period can be felt. The three periods
-         share no common divisor. */
+      /* A slow sway, there and back (alternate), never a
+         pass-through: a bank that travelled through had to
+         vanish to restart, and that vanishing is exactly what
+         read as the mist disappearing. Opacity breathes between
+         a floor near a half and a soft peak — a gentle swell,
+         never a clearing. The three periods share no common
+         divisor, so the combined density barely moves. */
       @keyframes mist-drift-a {
-        0%   { transform: translate3d(-5.2%, 5px, 0) scaleY(0.92); opacity: 0; }
-        18%  { opacity: 0.72; }
-        55%  { transform: translate3d(0.6%, -4px, 0) scaleY(1.08); opacity: 0.98; }
-        84%  { opacity: 0.6; }
-        100% { transform: translate3d(5.4%, -8px, 0) scaleY(1.15); opacity: 0; }
+        0%   { transform: translate3d(-5.2%, 5px, 0) scaleY(0.92); opacity: 0.55; }
+        55%  { transform: translate3d(0.6%, -4px, 0) scaleY(1.08); opacity: 0.95; }
+        100% { transform: translate3d(5.4%, -8px, 0) scaleY(1.15); opacity: 0.66; }
       }
       @keyframes mist-drift-b {
-        0%   { transform: translate3d(5%, -4px, 0) scaleY(1.1); opacity: 0; }
-        22%  { opacity: 0.9; }
-        58%  { transform: translate3d(-0.4%, 3px, 0) scaleY(0.98); opacity: 0.72; }
-        86%  { opacity: 0.45; }
-        100% { transform: translate3d(-5.2%, 7px, 0) scaleY(0.9); opacity: 0; }
+        0%   { transform: translate3d(5%, -4px, 0) scaleY(1.1); opacity: 0.52; }
+        45%  { transform: translate3d(0.2%, 0, 0) scaleY(1.02); opacity: 0.92; }
+        100% { transform: translate3d(-5.2%, 7px, 0) scaleY(0.9); opacity: 0.62; }
       }
       @keyframes mist-drift-c {
-        0%   { transform: translate3d(-4%, 3px, 0) scaleY(0.95); opacity: 0; }
-        26%  { opacity: 0.62; }
-        64%  { transform: translate3d(1%, -3px, 0) scaleY(1.06); opacity: 0.88; }
-        100% { transform: translate3d(4.4%, -6px, 0) scaleY(1.12); opacity: 0; }
+        0%   { transform: translate3d(-4%, 3px, 0) scaleY(0.95); opacity: 0.48; }
+        64%  { transform: translate3d(1%, -3px, 0) scaleY(1.06); opacity: 0.85; }
+        100% { transform: translate3d(4.4%, -6px, 0) scaleY(1.12); opacity: 0.57; }
       }
       /* Foreground mist: the scene ends with mist spilling out of
          the arch toward her; this nearer, larger bank keeps that
@@ -271,7 +277,7 @@
           radial-gradient(36% 92% at 26% 66%, rgba(255, 255, 250, 0.75), rgba(255, 255, 250, 0) 70%),
           radial-gradient(34% 88% at 62% 54%, rgba(252, 253, 246, 0.68), rgba(252, 253, 246, 0) 72%),
           radial-gradient(30% 90% at 88% 70%, rgba(255, 255, 250, 0.6), rgba(255, 255, 250, 0) 70%);
-        animation: mist-drift-a 16.7s linear infinite reverse;
+        animation: mist-drift-a 16.7s ease-in-out infinite alternate-reverse;
         animation-delay: -6.2s;
       }
       /* Light motes drifting in the air over the pond (canvas,
@@ -521,7 +527,13 @@
          she sees it happen even if she opens after midnight)
          the banks part and the mist around the countdown
          clears — 晴れる — while the far-shore mist in the
-         scenery only thins, keeping the pond's air. */
+         scenery only thins, keeping the pond's air.
+         Until that moment the banks never thin away: they sway
+         with an opacity floor near a half (2026-12-25 — the old
+         drift faded each bank to nothing over most of its cycle,
+         and at the unlucky phase all three were nearly gone at
+         once). The clearing at zero is the outer .cm parting,
+         untouched by the floor. */
       .countdown-mist {
         position: absolute;
         inset: -58px -64px -30px;
@@ -542,7 +554,7 @@
           radial-gradient(52% 62% at 24% 52%, rgba(255, 255, 250, 0.62), rgba(255, 255, 250, 0) 72%),
           radial-gradient(44% 54% at 52% 34%, rgba(252, 253, 246, 0.46), rgba(252, 253, 246, 0) 74%),
           radial-gradient(40% 50% at 44% 74%, rgba(255, 255, 252, 0.5), rgba(255, 255, 252, 0) 72%);
-        animation: cm-drift-a 10.3s linear infinite;
+        animation: cm-drift-a 10.3s ease-in-out infinite alternate;
         animation-delay: -3s;
       }
       .cm-right { right: -4%; top: 0; width: 58%; height: 74%; }
@@ -551,7 +563,7 @@
           radial-gradient(52% 62% at 76% 48%, rgba(255, 255, 250, 0.62), rgba(255, 255, 250, 0) 72%),
           radial-gradient(44% 54% at 48% 68%, rgba(252, 253, 246, 0.46), rgba(252, 253, 246, 0) 74%),
           radial-gradient(40% 50% at 58% 28%, rgba(255, 255, 252, 0.5), rgba(255, 255, 252, 0) 72%);
-        animation: cm-drift-b 12.7s linear infinite;
+        animation: cm-drift-b 12.7s ease-in-out infinite alternate;
         animation-delay: -4.6s;
       }
       .cm-low { left: 6%; right: 6%; bottom: -2%; height: 48%; }
@@ -560,18 +572,18 @@
           radial-gradient(38% 72% at 26% 62%, rgba(255, 255, 250, 0.58), rgba(255, 255, 250, 0) 72%),
           radial-gradient(42% 78% at 56% 52%, rgba(252, 253, 246, 0.52), rgba(252, 253, 246, 0) 74%),
           radial-gradient(34% 68% at 84% 66%, rgba(255, 255, 252, 0.5), rgba(255, 255, 252, 0) 72%);
-        animation: cm-drift-a 14.9s linear infinite reverse;
+        animation: cm-drift-a 14.9s ease-in-out infinite alternate-reverse;
         animation-delay: -9.5s;
       }
       @keyframes cm-drift-a {
-        0%   { transform: translate3d(-14px, 4px, 0) scale(0.96, 0.92); opacity: 0; }
-        24%  { opacity: 1; }
-        100% { transform: translate3d(14px, -5px, 0) scale(1.05, 1.1); opacity: 0; }
+        0%   { transform: translate3d(-14px, 4px, 0) scale(0.96, 0.92); opacity: 0.5; }
+        50%  { transform: translate3d(0, -1px, 0) scale(1.01, 1.02); opacity: 0.94; }
+        100% { transform: translate3d(14px, -5px, 0) scale(1.05, 1.1); opacity: 0.58; }
       }
       @keyframes cm-drift-b {
-        0%   { transform: translate3d(13px, -4px, 0) scale(1.04, 1.08); opacity: 0; }
-        28%  { opacity: 1; }
-        100% { transform: translate3d(-13px, 5px, 0) scale(0.97, 0.94); opacity: 0; }
+        0%   { transform: translate3d(13px, -4px, 0) scale(1.04, 1.08); opacity: 0.53; }
+        55%  { transform: translate3d(0, 0, 0) scale(1.0, 1.01); opacity: 0.94; }
+        100% { transform: translate3d(-13px, 5px, 0) scale(0.97, 0.94); opacity: 0.6; }
       }
       body.day-come.opened .cm-left {
         transform: translate3d(-62%, -18px, 0) scale(1.14);
@@ -2823,8 +2835,8 @@
             x: arch.x + arch.w * rand(0.06, 0.97),
             y: arch.y + arch.h * rand(0.57, 0.66),
             size: rand(38, 92) * u * (layer < 0.34 ? 0.8 : layer < 0.72 ? 1 : 1.3),
-            age: 0, life: rand(6.5, 10),
-            alpha: rand(0.8, 1.0),
+            age: 0, life: rand(7.5, 10.5),
+            alpha: rand(0.9, 1.0),
             drift: rand(-4, 4) * u,
             speed: layer < 0.34 ? 0.72 : layer < 0.72 ? 1 : 1.32,
             squash: rand(0.5, 0.72),
@@ -2835,8 +2847,13 @@
                it has appeared, vanished, and then returns
                spreading outside. The old, far-travelled puffs
                hold their density until their replacements have
-               reached the edges too. */
-            fadeInK: 0.12, fadeOutK: 0.78,
+               reached the edges too. Second pass the same
+               evening: longer-lived puffs, a higher alpha floor,
+               gathering sooner and holding until 85% of life, so
+               the aggregate density has a floor too — the bank
+               breathes gently and never thins to almost nothing
+               while it spills past the frame. */
+            fadeInK: 0.09, fadeOutK: 0.85,
             rot: rand(0, 6.283), vrot: rand(-0.03, 0.03),
             sprite: mistSprites[layer < 0.34 ? 0 : layer < 0.72 ? 1 : 2]
           };
@@ -2900,7 +2917,7 @@
              falling front has actually reached the ground. */
           var fallI = ramp(t, 13.35, 13.95, 15.9, 17.2);
           var landI = smooth((t - 13.85) / 0.35);
-          var mistI = ramp(t, 14.6, 15.9, 99, 100);
+          var mistI = ramp(t, 14.6, 15.5, 99, 100);
           var greenI = ramp(t, 10.8, 13.4, 99, 100);
           var sunI = ramp(t, 10.6, 13.8, 99, 100);
           var u = MW / 390;
@@ -2944,7 +2961,11 @@
           while (spawnAcc.spray >= 1) { spawnAcc.spray -= 1; spawnSpray(); }
           spawnAcc.seed += dt * 13 * greenI * (1 - mistI * 0.55) * quality * calm;
           while (spawnAcc.seed >= 1) { spawnAcc.seed -= 1; spawnSeed(); }
-          spawnAcc.mist += dt * 9 * mistI * calm;
+          /* The mist keeps arriving through the rest and the
+             settle: calm slows its travel (below) far more than
+             its supply, so the bank never thins while it spills
+             past the frame and hands over to the top. */
+          spawnAcc.mist += dt * 10 * mistI * (0.7 + 0.3 * calm);
           while (spawnAcc.mist >= 1) { spawnAcc.mist -= 1; spawnMist(false); }
 
           mctx.clearRect(0, 0, MW, MH);
