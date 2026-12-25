@@ -26,6 +26,8 @@
         .envelope-gate { display: none !important; }
         html.locked, body.locked { overflow: auto !important; }
         .rise { opacity: 1 !important; transform: none !important; }
+        .hero-mist-wrap, .countdown-mist { opacity: 1 !important; }
+        .handover-mist { opacity: 1 !important; }
       </style>
     </noscript>
     <style>
@@ -194,86 +196,129 @@
       body.day-come .table-layer { opacity: 1; }
 
       /* Mist just above the pond: three soft banks of vapour
-         drifting across the tree line, swelling and thinning as
-         they go. Each bank is wider than the scene and travels a
-         good way sideways, so the drift is unmistakable, but the
-         easing keeps it slow and quiet. The negative delays
-         pre-warm every bank to a thick phase of its drift
-         (2026-12-25): the scene ends with mist spilling out of
-         the arch, so when the invitation top rises the mist must
-         already be here, continuing that same bank — never
-         vanishing for an instant and then coming back. The
-         phases are staggered so the banks' thin moments never
-         coincide and the total density never drops away.
-         Second pass the same evening: staggering alone was not
-         enough — each bank still travelled through and faded to
-         nothing at the ends of its cycle, so its own band of the
-         pond read as mist gone, then mist back. The banks now
-         sway back and forth instead of passing through, and
-         their opacity has a floor around a half: the density
-         still breathes, but gently, and even at its thinnest
-         the mist is plainly there, drifting. */
+         drifting across the tree line. Rebuilt 2026-12-25 on
+         her word — 「霧で出したらそこから消えずに薄くならずに
+         画面の中から出てきて欲しい」: once the mist has come
+         out it never thins and never vanishes, not in the
+         scene, not across the settle, and not on the top. So
+         the banks' opacity is constant, full stop — no cycle,
+         no floor, no breathing. The only motion left is a slow
+         positional sway, there and back, which cannot change
+         the total density. The wrapper below carries the one
+         permitted opacity change: while the gate still covers
+         the top it sits at zero, and as the gate fades it
+         ramps up over the same 0.95s with the same easing, so
+         the two banks crossfade at matched rates: the
+         composite density across the handover neither dips
+         nor double-stacks into a peak that then falls. The
+         top's mist arrives at full strength exactly as the
+         scene's mist leaves, and then holds there for good. (The one
+         later thinning is the countdown reaching zero at
+         midnight, when the mist is meant to clear — 晴れる.)
+         Each bank's box is far taller than the visible band and
+         its gradients are scaled to the same absolute place and
+         size inside it, so every gradient fades to nothing well
+         before the box's edge (2026-12-25: with the box fitted
+         to the band, the gradients were still faintly present
+         where the box cut them, and the band showed straight
+         horizontal edges — 四角い霧). */
+      .hero-mist-wrap {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.95s cubic-bezier(0.15, 0.3, 0.3, 1);
+      }
+      body.opened .hero-mist-wrap { opacity: 1; }
+      /* The handover bank: the same near bank that spilled past
+         the arch's foot, continued on the invitation top. It
+         ramps up over the gate's 0.95s fade at the matched
+         rate — arriving exactly as the scene's mist leaves,
+         neither dipping nor double-stacking — and then holds
+         at that density for good, so the top is never thinner
+         than the scene was at its fullest. Only midnight
+         clears it, with the rest. */
+      .handover-mist {
+        position: absolute;
+        left: -40%;
+        width: 180%;
+        top: 40%;
+        height: 58%;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.95s cubic-bezier(0.15, 0.3, 0.3, 1),
+                    filter 3.6s ease;
+        background:
+          radial-gradient(24% 30% at 20% 56%, rgba(255, 255, 250, 0.68), rgba(255, 255, 250, 0) 72%),
+          radial-gradient(27% 32% at 50% 64%, rgba(255, 255, 252, 0.74), rgba(255, 255, 252, 0) 74%),
+          radial-gradient(24% 30% at 80% 56%, rgba(252, 253, 246, 0.56), rgba(252, 253, 246, 0) 72%),
+          radial-gradient(30% 26% at 36% 76%, rgba(255, 255, 250, 0.52), rgba(255, 255, 250, 0) 74%),
+          radial-gradient(30% 26% at 66% 78%, rgba(255, 255, 252, 0.54), rgba(255, 255, 252, 0) 74%);
+      }
+      body.opened .handover-mist { opacity: 1; }
+      body.day-come.opened .handover-mist { filter: opacity(0.08); }
       .mist {
         position: absolute;
         left: -35%;
         width: 170%;
         pointer-events: none;
-        will-change: transform, opacity;
-        /* filter, not opacity: the drift keyframes own opacity,
-           so the day-come thinning below multiplies it through
-           filter and can still ease over a few seconds. */
+        will-change: transform;
+        /* filter, not opacity: the midnight clearing below
+           multiplies the constant opacity through filter and
+           can still ease over a few seconds. */
         transition: filter 3.6s ease;
       }
       .mist-a {
-        top: 55.5%;
-        height: 16%;
+        top: 47.5%;
+        height: 32%;
+        opacity: 1;
         background:
-          radial-gradient(34% 88% at 30% 62%, rgba(255, 255, 250, 0.82), rgba(255, 255, 250, 0) 70%),
-          radial-gradient(30% 80% at 58% 46%, rgba(252, 253, 246, 0.72), rgba(252, 253, 246, 0) 72%),
-          radial-gradient(28% 84% at 82% 64%, rgba(255, 255, 250, 0.66), rgba(255, 255, 250, 0) 70%);
+          radial-gradient(34% 44% at 30% 56%, rgba(255, 255, 250, 0.82), rgba(255, 255, 250, 0) 70%),
+          radial-gradient(30% 40% at 58% 43%, rgba(252, 253, 246, 0.72), rgba(252, 253, 246, 0) 72%),
+          radial-gradient(28% 42% at 82% 57%, rgba(255, 255, 250, 0.66), rgba(255, 255, 250, 0) 70%);
         animation: mist-drift-a 13.1s ease-in-out infinite alternate;
         animation-delay: -7.1s;
       }
       .mist-b {
-        top: 61.5%;
-        height: 13%;
+        top: 55%;
+        height: 26%;
+        opacity: 1;
         background:
-          radial-gradient(30% 90% at 24% 55%, rgba(255, 255, 252, 0.88), rgba(255, 255, 252, 0) 68%),
-          radial-gradient(36% 86% at 55% 62%, rgba(255, 255, 250, 0.8), rgba(255, 255, 250, 0) 70%),
-          radial-gradient(26% 82% at 84% 50%, rgba(252, 253, 246, 0.7), rgba(252, 253, 246, 0) 70%);
+          radial-gradient(30% 45% at 24% 52.5%, rgba(255, 255, 252, 0.88), rgba(255, 255, 252, 0) 68%),
+          radial-gradient(36% 43% at 55% 56%, rgba(255, 255, 250, 0.8), rgba(255, 255, 250, 0) 70%),
+          radial-gradient(26% 41% at 84% 50%, rgba(252, 253, 246, 0.7), rgba(252, 253, 246, 0) 70%);
         animation: mist-drift-b 9.7s ease-in-out infinite alternate;
         animation-delay: -2.2s;
       }
       .mist-c {
-        top: 51%;
-        height: 15%;
+        top: 43.5%;
+        height: 30%;
+        opacity: 0.75;
         background:
-          radial-gradient(40% 85% at 42% 60%, rgba(255, 255, 250, 0.42), rgba(255, 255, 250, 0) 72%),
-          radial-gradient(32% 80% at 74% 52%, rgba(255, 255, 250, 0.36), rgba(255, 255, 250, 0) 72%);
+          radial-gradient(40% 42.5% at 42% 55%, rgba(255, 255, 250, 0.42), rgba(255, 255, 250, 0) 72%),
+          radial-gradient(32% 40% at 74% 51%, rgba(255, 255, 250, 0.36), rgba(255, 255, 250, 0) 72%);
         animation: mist-drift-c 19.3s ease-in-out infinite alternate;
         animation-delay: -5.8s;
       }
-      /* A slow sway, there and back (alternate), never a
-         pass-through: a bank that travelled through had to
-         vanish to restart, and that vanishing is exactly what
-         read as the mist disappearing. Opacity breathes between
-         a floor near a half and a soft peak — a gentle swell,
-         never a clearing. The three periods share no common
-         divisor, so the combined density barely moves. */
+      /* A slow positional sway, there and back (alternate),
+         never a pass-through and never an opacity change:
+         the density is constant, only the bank's place
+         wanders a little, so the mist can neither thin nor
+         vanish at any phase of any cycle. */
       @keyframes mist-drift-a {
-        0%   { transform: translate3d(-5.2%, 5px, 0) scaleY(0.92); opacity: 0.55; }
-        55%  { transform: translate3d(0.6%, -4px, 0) scaleY(1.08); opacity: 0.95; }
-        100% { transform: translate3d(5.4%, -8px, 0) scaleY(1.15); opacity: 0.66; }
+        0%   { transform: translate3d(-1.7%, 3px, 0) scaleY(0.99); }
+        55%  { transform: translate3d(0.3%, -2px, 0) scaleY(1.02); }
+        100% { transform: translate3d(1.8%, -4px, 0) scaleY(1.03); }
       }
       @keyframes mist-drift-b {
-        0%   { transform: translate3d(5%, -4px, 0) scaleY(1.1); opacity: 0.52; }
-        45%  { transform: translate3d(0.2%, 0, 0) scaleY(1.02); opacity: 0.92; }
-        100% { transform: translate3d(-5.2%, 7px, 0) scaleY(0.9); opacity: 0.62; }
+        0%   { transform: translate3d(1.6%, -2px, 0) scaleY(1.03); }
+        45%  { transform: translate3d(0.1%, 0, 0) scaleY(1.01); }
+        100% { transform: translate3d(-1.7%, 4px, 0) scaleY(0.99); }
       }
       @keyframes mist-drift-c {
-        0%   { transform: translate3d(-4%, 3px, 0) scaleY(0.95); opacity: 0.48; }
-        64%  { transform: translate3d(1%, -3px, 0) scaleY(1.06); opacity: 0.85; }
-        100% { transform: translate3d(4.4%, -6px, 0) scaleY(1.12); opacity: 0.57; }
+        0%   { transform: translate3d(-1.4%, 2px, 0) scaleY(0.995); }
+        64%  { transform: translate3d(0.4%, -2px, 0) scaleY(1.02); }
+        100% { transform: translate3d(1.5%, -3px, 0) scaleY(1.03); }
       }
       /* Foreground mist: the scene ends with mist spilling out of
          the arch toward her; this nearer, larger bank keeps that
@@ -281,12 +326,13 @@
          pond still feels present around the lettering rather than
          behind glass. */
       .mist-fg {
-        top: 80%;
-        height: 22%;
+        top: 58%;
+        height: 44%;
+        opacity: 0.96;
         background:
-          radial-gradient(36% 92% at 26% 66%, rgba(255, 255, 250, 0.75), rgba(255, 255, 250, 0) 70%),
-          radial-gradient(34% 88% at 62% 54%, rgba(252, 253, 246, 0.68), rgba(252, 253, 246, 0) 72%),
-          radial-gradient(30% 90% at 88% 70%, rgba(255, 255, 250, 0.6), rgba(255, 255, 250, 0) 70%);
+          radial-gradient(36% 46% at 26% 83%, rgba(255, 255, 250, 0.75), rgba(255, 255, 250, 0) 70%),
+          radial-gradient(34% 44% at 62% 77%, rgba(252, 253, 246, 0.68), rgba(252, 253, 246, 0) 72%),
+          radial-gradient(30% 45% at 88% 85%, rgba(255, 255, 250, 0.6), rgba(255, 255, 250, 0) 70%);
         animation: mist-drift-a 16.7s ease-in-out infinite alternate-reverse;
         animation-delay: -6.2s;
       }
@@ -538,18 +584,25 @@
          the banks part and the mist around the countdown
          clears — 晴れる — while the far-shore mist in the
          scenery only thins, keeping the pond's air.
-         Until that moment the banks never thin away: they sway
-         with an opacity floor near a half (2026-12-25 — the old
-         drift faded each bank to nothing over most of its cycle,
-         and at the unlucky phase all three were nearly gone at
-         once). The clearing at zero is the outer .cm parting,
-         untouched by the floor. */
+         Until that moment the banks never thin at all
+         (2026-12-25 rebuild): their opacity is constant and
+         only their position sways. The wrapper ramps up as the
+         gate fades, like the scenery banks, so the handover
+         never dips. The clearing at zero is the outer .cm
+         parting. As with the scenery banks, each
+         .cm box is much larger than its visible bank and the
+         gradients keep their absolute place and size inside it,
+         fading to nothing before any edge, so no straight
+         boundary can show. */
       .countdown-mist {
         position: absolute;
         inset: -58px -64px -30px;
         z-index: 3;
         pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.95s cubic-bezier(0.15, 0.3, 0.3, 1);
       }
+      body.opened .countdown-mist { opacity: 1; }
       .countdown-mist .cm {
         position: absolute;
         opacity: 0.8;
@@ -557,43 +610,45 @@
                     opacity 3.2s ease;
         will-change: transform, opacity;
       }
-      .countdown-mist .cm b { display: block; width: 100%; height: 100%; }
-      .cm-left { left: -4%; top: 0; width: 58%; height: 74%; }
+      .countdown-mist .cm b { display: block; width: 100%; height: 100%; opacity: 1; }
+      .cm-left { left: -24%; top: -37%; width: 98%; height: 148%; }
       .cm-left b {
         background:
-          radial-gradient(52% 62% at 24% 52%, rgba(255, 255, 250, 0.62), rgba(255, 255, 250, 0) 72%),
-          radial-gradient(44% 54% at 52% 34%, rgba(252, 253, 246, 0.46), rgba(252, 253, 246, 0) 74%),
-          radial-gradient(40% 50% at 44% 74%, rgba(255, 255, 252, 0.5), rgba(255, 255, 252, 0) 72%);
+          radial-gradient(30.8% 31% at 34.6% 51%, rgba(255, 255, 250, 0.74), rgba(255, 255, 250, 0) 72%),
+          radial-gradient(26% 27% at 51.2% 42%, rgba(252, 253, 246, 0.56), rgba(252, 253, 246, 0) 74%),
+          radial-gradient(23.7% 25% at 46.5% 62%, rgba(255, 255, 252, 0.6), rgba(255, 255, 252, 0) 72%);
         animation: cm-drift-a 10.3s ease-in-out infinite alternate;
         animation-delay: -3s;
       }
-      .cm-right { right: -4%; top: 0; width: 58%; height: 74%; }
+      .cm-right { right: -24%; top: -37%; width: 98%; height: 148%; }
       .cm-right b {
         background:
-          radial-gradient(52% 62% at 76% 48%, rgba(255, 255, 250, 0.62), rgba(255, 255, 250, 0) 72%),
-          radial-gradient(44% 54% at 48% 68%, rgba(252, 253, 246, 0.46), rgba(252, 253, 246, 0) 74%),
-          radial-gradient(40% 50% at 58% 28%, rgba(255, 255, 252, 0.5), rgba(255, 255, 252, 0) 72%);
+          radial-gradient(30.8% 31% at 57.2% 49%, rgba(255, 255, 250, 0.74), rgba(255, 255, 250, 0) 72%),
+          radial-gradient(26% 27% at 40.7% 59%, rgba(252, 253, 246, 0.56), rgba(252, 253, 246, 0) 74%),
+          radial-gradient(23.7% 25% at 46.6% 39%, rgba(255, 255, 252, 0.6), rgba(255, 255, 252, 0) 72%);
         animation: cm-drift-b 12.7s ease-in-out infinite alternate;
         animation-delay: -4.6s;
       }
-      .cm-low { left: 6%; right: 6%; bottom: -2%; height: 48%; }
+      .cm-low { left: -14%; right: -14%; bottom: -22%; height: 96%; }
       .cm-low b {
         background:
-          radial-gradient(38% 72% at 26% 62%, rgba(255, 255, 250, 0.58), rgba(255, 255, 250, 0) 72%),
-          radial-gradient(42% 78% at 56% 52%, rgba(252, 253, 246, 0.52), rgba(252, 253, 246, 0) 74%),
-          radial-gradient(34% 68% at 84% 66%, rgba(255, 255, 252, 0.5), rgba(255, 255, 252, 0) 72%);
+          radial-gradient(26.1% 36% at 33.5% 56%, rgba(255, 255, 250, 0.68), rgba(255, 255, 250, 0) 72%),
+          radial-gradient(28.9% 39% at 54.1% 51%, rgba(252, 253, 246, 0.62), rgba(252, 253, 246, 0) 74%),
+          radial-gradient(23.4% 34% at 73.4% 58%, rgba(255, 255, 252, 0.6), rgba(255, 255, 252, 0) 72%);
         animation: cm-drift-a 14.9s ease-in-out infinite alternate-reverse;
         animation-delay: -9.5s;
       }
+      /* Position only — the density around the countdown is
+         constant until midnight clears it. */
       @keyframes cm-drift-a {
-        0%   { transform: translate3d(-14px, 4px, 0) scale(0.96, 0.92); opacity: 0.5; }
-        50%  { transform: translate3d(0, -1px, 0) scale(1.01, 1.02); opacity: 0.94; }
-        100% { transform: translate3d(14px, -5px, 0) scale(1.05, 1.1); opacity: 0.58; }
+        0%   { transform: translate3d(-7px, 2px, 0) scale(0.995, 0.99); }
+        50%  { transform: translate3d(0, -1px, 0) scale(1.005, 1.005); }
+        100% { transform: translate3d(7px, -3px, 0) scale(1.01, 1.015); }
       }
       @keyframes cm-drift-b {
-        0%   { transform: translate3d(13px, -4px, 0) scale(1.04, 1.08); opacity: 0.53; }
-        55%  { transform: translate3d(0, 0, 0) scale(1.0, 1.01); opacity: 0.94; }
-        100% { transform: translate3d(-13px, 5px, 0) scale(0.97, 0.94); opacity: 0.6; }
+        0%   { transform: translate3d(6px, -2px, 0) scale(1.01, 1.015); }
+        55%  { transform: translate3d(0, 0, 0) scale(1.0, 1.0); }
+        100% { transform: translate3d(-6px, 3px, 0) scale(0.995, 0.99); }
       }
       body.day-come.opened .cm-left {
         transform: translate3d(-62%, -18px, 0) scale(1.14);
@@ -1448,7 +1503,11 @@
          The mist spilling over the arch's foot carries the eye
          across the dissolve, so the two ponds read as one place. */
       .envelope-gate.settling .env-card {
-        transform: scale(1.26);
+        /* A gentle push-in only: a deeper one brought the
+           bright painting to the screen edges and made a
+           whiteness peak the top could not hold, so the fade
+           read as the mist thinning. */
+        transform: scale(1.03);
       }
 
       /* The pond's birth, reproduced by program (
@@ -1516,7 +1575,7 @@
           linear-gradient(180deg, rgba(244, 247, 238, 0.25), rgba(248, 250, 242, 0.7));
         transition: opacity 1.5s ease;
       }
-      .envelope-gate.settling .settle-veil { opacity: 1; }
+      .envelope-gate.settling .settle-veil { opacity: 0.06; }
       .miracle-canvas {
         position: absolute;
         inset: 0;
@@ -1525,43 +1584,70 @@
         height: 100%;
         pointer-events: none;
       }
-      /* The guaranteed bank: a still layer of mist across the
-         arch's waist, spilling past both edges onto the green,
-         whose opacity the script raises as the particle mist
-         spills and then never lowers. The particles alone
-         could thin out on the phone — in the 2026-12-25 screen
-         recording the spilled band faded back to nothing and
-         the pond sat bare for two seconds before the white
-         transition — so this layer holds the floor: from the
-         spill, through the rest and the settle, the mist is
-         plainly there, and it only leaves by fading with the
-         whole gate over the top's own drifting banks. It sits
-         above the canvas and below the settle veil, so the
-         veil thickens over it rather than replacing it. */
+      /* The mist itself, rebuilt 2026-12-25 so it can never
+         thin or vanish once it has come out: three still banks
+         are the protagonist, and the canvas particles only add
+         texture on top of them. Each bank is born inside the
+         arch and grows outward from there — far bank first, on
+         the far shore; then the middle bank spilling past both
+         edges onto the green; then the near bank, lower and
+         wider, spilling past the foot. The script drives each
+         bank's opacity, scale and downward settle from a
+         peak-held progress value: every one of those only ever
+         increases, so the total density is monotonic from the
+         mist's birth, through the spill and the rest, into the
+         settle. No sway animation, no opacity transition, no
+         cycle of any kind — nothing here can reverse. The
+         banks leave only with the gate itself, while the top's
+         own banks ramp up underneath (see .hero-mist-wrap), so
+         the handover never dips either.
+         Every box is far larger than its visible bank and each
+         gradient fades to nothing well before the box's edge,
+         so no straight boundary can show (四角い霧). */
       .gate-mist {
         position: absolute;
-        left: -12%;
-        width: 124%;
-        top: 47%;
-        height: 30%;
+        left: -32%;
+        width: 164%;
+        top: 29%;
+        height: 66%;
         z-index: 3;
         pointer-events: none;
         opacity: 0;
-        transition: opacity 0.5s linear;
+        transform-origin: 50% 55%;
         will-change: opacity, transform;
         background:
-          radial-gradient(34% 62% at 18% 38%, rgba(255, 255, 250, 0.58), rgba(255, 255, 250, 0) 72%),
-          radial-gradient(36% 66% at 50% 30%, rgba(252, 253, 246, 0.66), rgba(252, 253, 246, 0) 74%),
-          radial-gradient(32% 60% at 82% 40%, rgba(255, 255, 250, 0.54), rgba(255, 255, 250, 0) 72%),
-          radial-gradient(38% 58% at 32% 72%, rgba(255, 255, 252, 0.5), rgba(255, 255, 252, 0) 74%),
-          radial-gradient(36% 56% at 68% 76%, rgba(252, 253, 246, 0.56), rgba(252, 253, 246, 0) 74%);
-        animation: gate-mist-sway 11.3s ease-in-out infinite alternate;
+          radial-gradient(25.7% 28.2% at 25.8% 44.5%, rgba(255, 255, 250, 0.68), rgba(255, 255, 250, 0) 72%),
+          radial-gradient(27.2% 30% at 50% 40.9%, rgba(252, 253, 246, 0.66), rgba(252, 253, 246, 0) 74%),
+          radial-gradient(24.2% 27.3% at 74.2% 45.5%, rgba(255, 255, 250, 0.54), rgba(255, 255, 250, 0) 72%),
+          radial-gradient(28.7% 26.4% at 36.4% 60%, rgba(255, 255, 252, 0.6), rgba(255, 255, 252, 0) 74%),
+          radial-gradient(27.2% 25.5% at 63.6% 61.8%, rgba(252, 253, 246, 0.56), rgba(252, 253, 246, 0) 74%);
       }
-      /* A slow sway only — the script owns opacity, and the
-         sway never carries the bank off the arch. */
-      @keyframes gate-mist-sway {
-        0%   { transform: translate3d(-1.6%, 4px, 0) scaleY(0.94); }
-        100% { transform: translate3d(1.6%, -5px, 0) scaleY(1.08); }
+      /* Born on the far shore, inside the arch: its gradients
+         sit well within the frame and only reach the edges as
+         the bank grows. */
+      .gate-mist-far {
+        left: 4%;
+        width: 92%;
+        top: 34%;
+        height: 44%;
+        background:
+          radial-gradient(34% 36% at 32% 52%, rgba(248, 252, 248, 0.52), rgba(248, 252, 248, 0) 72%),
+          radial-gradient(36% 38% at 56% 46%, rgba(252, 253, 246, 0.58), rgba(252, 253, 246, 0) 74%),
+          radial-gradient(30% 34% at 76% 54%, rgba(248, 252, 248, 0.46), rgba(248, 252, 248, 0) 72%),
+          radial-gradient(40% 30% at 50% 66%, rgba(255, 255, 252, 0.42), rgba(255, 255, 252, 0) 74%);
+      }
+      /* The near bank: lower, wider, past the arch's foot. */
+      .gate-mist-near {
+        left: -40%;
+        width: 180%;
+        top: 46%;
+        height: 60%;
+        background:
+          radial-gradient(24% 30% at 20% 56%, rgba(255, 255, 250, 0.5), rgba(255, 255, 250, 0) 72%),
+          radial-gradient(27% 32% at 50% 64%, rgba(255, 255, 252, 0.56), rgba(255, 255, 252, 0) 74%),
+          radial-gradient(24% 30% at 80% 56%, rgba(252, 253, 246, 0.48), rgba(252, 253, 246, 0) 72%),
+          radial-gradient(30% 26% at 36% 76%, rgba(255, 255, 250, 0.44), rgba(255, 255, 250, 0) 74%),
+          radial-gradient(30% 26% at 66% 78%, rgba(255, 255, 252, 0.46), rgba(255, 255, 252, 0) 74%);
       }
       /* Once the doors have swung away, take them (and the seal,
          address and hint) out of the compositor entirely, so the
@@ -1836,7 +1922,8 @@
         .countdown-mist .cm b { animation: none; }
         .motes { display: none; }
         .hero-scene { transform: none; }
-        .table-layer, .mist, .countdown-mist .cm { transition: none; }
+        .table-layer, .mist, .countdown-mist .cm,
+        .hero-mist-wrap, .countdown-mist, .handover-mist { transition: none; }
         .envelope-gate, .env-card, .env-door, .env-address, .env-hint, .sheet { transition: none; }
         .skip-hint { display: none; }
         .envelope-gate.opening .wax-seal { animation: none; }
@@ -1897,10 +1984,13 @@
             <div class="water-shimmer ws-a"></div>
             <div class="water-shimmer ws-b"></div>
             <div class="water-glint"></div>
-            <div class="mist mist-c"></div>
-            <div class="mist mist-a"></div>
-            <div class="mist mist-b"></div>
-            <div class="mist mist-fg"></div>
+            <div class="hero-mist-wrap">
+              <div class="mist mist-c"></div>
+              <div class="mist mist-a"></div>
+              <div class="mist mist-b"></div>
+              <div class="mist mist-fg"></div>
+            </div>
+            <div class="handover-mist" aria-hidden="true"></div>
           </div>
           <canvas class="motes" id="motes" aria-hidden="true"></canvas>
           <p class="eyebrow caps rise">Birthday Invitation</p>
@@ -2129,7 +2219,9 @@
           </div>
         </div>
         <canvas class="miracle-canvas" id="miracleCanvas"></canvas>
+        <div class="gate-mist gate-mist-far" id="gateMistFar" aria-hidden="true"></div>
         <div class="gate-mist" id="gateMist" aria-hidden="true"></div>
+        <div class="gate-mist gate-mist-near" id="gateMistNear" aria-hidden="true"></div>
         <div class="settle-veil" aria-hidden="true"></div>
       </div>
 
@@ -2473,8 +2565,13 @@
         var zoomEl = document.getElementById("stageZoom");
         var stageImgs = zoomEl ? zoomEl.getElementsByTagName("img") : [];
         var miracleCanvas = document.getElementById("miracleCanvas");
+        var gateMistFarEl = document.getElementById("gateMistFar");
         var gateMistEl = document.getElementById("gateMist");
-        var gateMistPeak = 0; /* the bank's opacity only ever rises */
+        var gateMistNearEl = document.getElementById("gateMistNear");
+        /* Each bank's progress only ever rises (peak-held), so
+           its opacity, scale and settle can never reverse and
+           the mist's total density is monotonic. */
+        var gateMistPeak = { far: 0, mid: 0, near: 0 };
         var mctx = miracleCanvas && !reduce ? miracleCanvas.getContext("2d") : null;
         var stage = 0; /* 0: closed, 1: opening/scene, 2: settling, 3: done */
         var leaveTimer = null;
@@ -2543,7 +2640,7 @@
             /* Stepping through the frame: a slow push toward the
                arch while the mist carries the dissolve. */
             gsap.to(".env-card", {
-              scale: 1.26, duration: 1.75, ease: "sine.inOut",
+              scale: 1.03, duration: 1.75, ease: "sine.inOut",
               overwrite: "auto"
             });
           }
@@ -2890,39 +2987,30 @@
             x: arch.x + arch.w * rand(0.06, 0.97),
             y: arch.y + arch.h * rand(0.57, 0.66),
             size: rand(38, 92) * u * (layer < 0.34 ? 0.8 : layer < 0.72 ? 1 : 1.3),
-            age: 0, life: rand(9, 12.5),
-            alpha: rand(0.9, 1.0),
+            /* Life far beyond the scene+settle+handover window
+               (born from 14.6s, gate gone by ~24s): no puff can
+               die or even start thinning while it is on screen,
+               so particle density, too, only ever grows. */
+            age: 0, life: rand(26, 34),
+            alpha: rand(0.22, 0.32),
             drift: rand(-4, 4) * u,
             speed: layer < 0.34 ? 0.72 : layer < 0.72 ? 1 : 1.32,
             squash: rand(0.5, 0.72),
-            /* Mist gathers faster and thins later than the other
-               puffs (2026-12-25): the bank must read as one
-               continuous body from its birth on the far shore
-               through spilling past the frame — no moment where
-               it has appeared, vanished, and then returns
-               spreading outside. The old, far-travelled puffs
-               hold their density until their replacements have
-               reached the edges too. Second pass the same
-               evening: longer-lived puffs, a higher alpha floor,
-               gathering sooner and holding until 85% of life, so
-               the aggregate density has a floor too — the bank
-               breathes gently and never thins to almost nothing
-               while it spills past the frame. Third pass, from
-               the screen recording: the spilled band still faded
-               to nothing before the transition, so puffs now
-               live 9–12.5s and hold until 88% — the first cohort,
-               born at 14.6s, cannot start thinning until the
-               settle is already under way — and the still
-               .gate-mist bank underneath holds the floor
-               regardless. */
-            fadeInK: 0.09, fadeOutK: 0.88,
+            /* Gathers over ~0.8s, then holds at full density:
+               the fade-out sits at 97% of a 26–34s life, far
+               past the handover, so it is never reached on
+               screen. With supply only growing (below) and no
+               deaths, the particle bank's total density is
+               monotonic — the still banks underneath guarantee
+               the floor regardless. */
+            fadeInK: 0.03, fadeOutK: 0.97,
             rot: rand(0, 6.283), vrot: rand(-0.03, 0.03),
             sprite: mistSprites[layer < 0.34 ? 0 : layer < 0.72 ? 1 : 2]
           };
           if (preAge) {
             /* For the skip: mist already partway toward her. */
             var k = rand(0.15, 1);
-            p.age = p.life * 0.55 * k;
+            p.age = 6 * k;
             p.size *= 1 + 2.6 * k;
             p.x += (p.x - (arch.x + arch.w * 0.62)) * 0.55 * k;
             p.y += arch.h * 0.24 * k;
@@ -3028,17 +3116,17 @@
           while (spawnAcc.foam >= 1) { spawnAcc.foam -= 1; spawnFoam(); }
           spawnAcc.spray += dt * 65 * fallI * landI * quality;
           while (spawnAcc.spray >= 1) { spawnAcc.spray -= 1; spawnSpray(); }
-          spawnAcc.seed += dt * 13 * greenI * (1 - mistI * 0.55) * quality * calm;
+          spawnAcc.seed += dt * 13 * greenI * (1 - mistI * 0.85) * quality * calm;
           while (spawnAcc.seed >= 1) { spawnAcc.seed -= 1; spawnSeed(); }
           /* The mist keeps arriving through the rest and the
-             settle, and its supply grows once it has spilled
-             instead of easing with calm, so replacements are
-             always reaching the edges before the older puffs
-             leave them (2026-12-25: the spilled band faded to
-             nothing while the pond rested). Calm still slows
-             its travel, below. */
-          spawnAcc.mist += mistDt * 10 * mistI *
-                           (0.85 + 0.35 * smooth((t - 16.8) / 1.6));
+             settle, and its supply only ever grows — never
+             easing with calm — so new puffs are always being
+             born on the far shore while the older ones press
+             outward. Nothing dies on screen (see spawnMist),
+             so the bank's density cannot fall. Calm still
+             slows its travel, below. */
+          spawnAcc.mist += mistDt * 6 * mistI *
+                           (0.8 + 0.45 * smooth((t - 16.8) / 3.2));
           while (spawnAcc.mist >= 1) { spawnAcc.mist -= 1; spawnMist(false); }
 
           mctx.clearRect(0, 0, MW, MH);
@@ -3099,7 +3187,7 @@
           mctx.globalAlpha = 1;
           if (sunI > 0.01) {
             mctx.globalCompositeOperation = "screen";
-            var glowR = arch.w * (0.52 + 0.05 * Math.sin(t * 0.7));
+            var glowR = arch.w * 0.54;
             mctx.globalAlpha = 0.34 * sunI;
             mctx.drawImage(glowSprite, sunX - glowR, sunY - glowR, glowR * 2, glowR * 2);
             mctx.save();
@@ -3550,28 +3638,23 @@
              thicker — and crosses the frame's edges as the same
              puff, so inside and outside are one connected bank,
              on the left as much as the right. No sideways drift:
-             the motion is toward her. The bank establishes while
-             the waterfall's foam still whitens the arch's foot
-             and never thins away in between (2026-12-25): one
-             unbroken body of mist from birth, through the spill
-             past the frame, into the settle, where the top's own
-             pre-warmed banks take it over. Once the still
-             .gate-mist bank has risen underneath, the particles
-             ease back a little so the two together hold the
-             spill's density instead of whitening past it — the
-             total neither peaks and vanishes nor blows out. */
+             the motion is toward her. The intensity is mistI
+             alone, which only rises to 1 and holds: there is no
+             ease-back once the still banks rise, because any
+             reduction here is exactly the thinning she kept
+             seeing. Puffs gather, hold, grow and press outward;
+             none of them thins or dies on screen. */
           var vx = arch.x + arch.w * 0.62;
           var vy = arch.y + arch.h * 0.58;
           softPass(function (ctx) {
             drawPuffs(ctx, mistPuffs, mistSprites[1],
-              Math.max(mistI, 0.001) *
-                (1 - 0.35 * smooth((t - 15.5) / 2)),
-              mistDt * (0.55 + 0.45 * calm),
+              Math.max(mistI, 0.001),
+              mistDt,
               function (p, d) {
-                var near = (0.35 + p.age / p.life) * p.speed;
-                p.x += (p.x - vx) * 0.085 * near * d + p.drift * d;
-                p.y += ((p.y - vy) * 0.11 + arch.h * 0.027) * near * d;
-                p.size *= 1 + 0.17 * near * d;
+                var near = (0.35 + Math.min(p.age, 6) / 6 * 0.85) * p.speed;
+                p.x += (p.x - vx) * 0.06 * near * d + p.drift * d;
+                p.y += ((p.y - vy) * 0.08 + arch.h * 0.01) * near * d;
+                p.size *= 1 + 0.14 * near * d;
                 p.rot += p.vrot * d;
               });
           });
@@ -3590,6 +3673,16 @@
           archPath();
           mctx.stroke();
           mctx.globalAlpha = 1;
+        }
+
+        function setGateBank(el, key, k, maxOpacity, scale0, scale1, settleY) {
+          if (!el) return;
+          if (k > gateMistPeak[key]) gateMistPeak[key] = k;
+          var p = gateMistPeak[key];
+          el.style.opacity = (maxOpacity * p).toFixed(3);
+          el.style.transform =
+            "translate3d(0," + (settleY * p).toFixed(2) + "px,0) scale(" +
+            (scale0 + (scale1 - scale0) * p).toFixed(4) + ")";
         }
 
         function applyStagePaintings() {
@@ -3636,17 +3729,21 @@
             var k = 1 + 0.035 * smooth(sceneT / SCENE_LEN);
             zoomEl.style.transform = "scale(" + k.toFixed(4) + ")";
           }
-          /* The guaranteed bank rises with the spill and then
-             holds: its opacity is the highest it has ever
-             reached, so through the rest and the settle (when
-             sceneT stands still) it cannot thin, whatever the
-             particle mist does on the phone. It leaves only
-             with the gate itself, fading over the top's banks. */
-          if (gateMistEl) {
-            var bank = 0.9 * smooth((sceneT - 14.9) / 2.1);
-            if (bank > gateMistPeak) gateMistPeak = bank;
-            gateMistEl.style.opacity = gateMistPeak.toFixed(3);
-          }
+          /* The three still banks, born inside the arch and
+             growing out of it: far shore first (14.6s), then
+             spilling past both edges (15.3s), then the near
+             bank past the foot (16.5s). Progress is peak-held,
+             so opacity, scale and downward settle only ever
+             increase — through the rest and the settle, when
+             sceneT stands still, they simply hold. The mist
+             therefore never thins and never vanishes, whatever
+             the particles do on the phone. */
+          setGateBank(gateMistFarEl, "far",
+            smooth((sceneT - 14.6) / 2), 0.72, 0.84, 1.05, 8);
+          setGateBank(gateMistEl, "mid",
+            smooth((sceneT - 15.3) / 3.2), 0.86, 0.88, 1.13, 16);
+          setGateBank(gateMistNearEl, "near",
+            smooth((sceneT - 16.5) / 3.8), 0.8, 0.9, 1.17, 24);
         }
 
         function miracleFrame(now) {
